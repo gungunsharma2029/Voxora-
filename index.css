@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-midnight: #0B1020;
+    --surface-dark: #151B2E;
+    --accent-violet: #8B5CF6;
+    --accent-cyan: #22D3EE;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #0B1020;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+  
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B1020;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E293B;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+}
+
+@keyframes floatSlow2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-30px, 40px) scale(1.12);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-1 {
+  animation: floatSlow1 18s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: floatSlow2 22s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* Base Glassmorphism */
+.glass-panel {
+  background: rgba(21, 27, 46, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================================
+   SIGNATURE HOVER EFFECTS (4-5px lift, layered glowing shadow)
+   ======================================================== */
+
+/* General Card Lift & Violet-Cyan Ambient Glow */
+.card-hover-glow {
+  background: rgba(21, 27, 46, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.card-hover-glow:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 92, 246, 0.4);
+  background: rgba(24, 32, 54, 0.85);
+  box-shadow: 0 16px 36px -10px rgba(11, 16, 32, 0.8),
+              0 0 24px -4px rgba(139, 92, 246, 0.3),
+              0 0 12px -2px rgba(34, 211, 238, 0.2);
+}
+
+/* Amber Themed Card Glow (e.g. Open / Warning metrics) */
+.card-hover-amber {
+  background: rgba(21, 27, 46, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.card-hover-amber:hover {
+  transform: translateY(-5px);
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(28, 32, 52, 0.85);
+  box-shadow: 0 16px 36px -10px rgba(11, 16, 32, 0.8),
+              0 0 24px -4px rgba(245, 158, 11, 0.3);
+}
+
+/* Cyan Themed Card Glow (e.g. In Progress / Active metrics) */
+.card-hover-cyan {
+  background: rgba(21, 27, 46, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.card-hover-cyan:hover {
+  transform: translateY(-5px);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(22, 34, 56, 0.85);
+  box-shadow: 0 16px 36px -10px rgba(11, 16, 32, 0.8),
+              0 0 24px -4px rgba(34, 211, 238, 0.3);
+}
+
+/* Emerald Themed Card Glow (e.g. Resolved / Closed metrics) */
+.card-hover-emerald {
+  background: rgba(21, 27, 46, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.card-hover-emerald:hover {
+  transform: translateY(-5px);
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(20, 35, 52, 0.85);
+  box-shadow: 0 16px 36px -10px rgba(11, 16, 32, 0.8),
+              0 0 24px -4px rgba(52, 211, 153, 0.3);
+}
+
+/* Interactive Table Row Hover with subtle highlight */
+.table-row-hover {
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.table-row-hover:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* Primary Button Signature Glow & Lift */
+.btn-glow-primary {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 220ms ease;
+  will-change: transform, box-shadow;
+}
+
+.btn-glow-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.5),
+              0 0 15px 0 rgba(34, 211, 238, 0.35);
+}
+
+.btn-glow-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 12px -3px rgba(139, 92, 246, 0.4);
+}
+
+/* Secondary / Surface Button Glow & Subtle Lift */
+.btn-glow-secondary {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms ease,
+              background-color 200ms ease,
+              color 200ms ease;
+}
+
+.btn-glow-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 20px -6px rgba(11, 16, 32, 0.7),
+              0 0 14px -3px rgba(255, 255, 255, 0.12);
+}
+
+.btn-glow-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Voting Thumbs-Up Button Glow & Lift */
+.btn-vote-glow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms ease,
+              background 200ms ease;
+  will-change: transform, box-shadow;
+}
+
+.btn-vote-glow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px -4px rgba(139, 92, 246, 0.45),
+              0 0 12px -2px rgba(34, 211, 238, 0.3);
+}
+
+.btn-vote-glow:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Navigation items smooth hover */
+.nav-link-glow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              background 200ms ease,
+              color 200ms ease,
+              box-shadow 200ms ease;
+}
+
+.nav-link-glow:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px -4px rgba(139, 92, 246, 0.15);
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .card-hover-glow:hover,
+  .card-hover-amber:hover,
+  .card-hover-cyan:hover,
+  .card-hover-emerald:hover,
+  .btn-glow-primary:hover,
+  .btn-glow-secondary:hover,
+  .btn-vote-glow:hover,
+  .nav-link-glow:hover {
+    transform: none !important;
+  }
+  
+  .animate-float-1,
+  .animate-float-2,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+}
